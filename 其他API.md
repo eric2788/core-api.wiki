@@ -1,0 +1,1 @@
+## 請自行參閱 [這裏](https://eric2788.github.io/HNMC-Core-API/com/hypernite/mc/hnmc/core/managers/package-summary.html)
