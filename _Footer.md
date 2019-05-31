@@ -1,0 +1,1 @@
+### 有關詳情請自行參閱 原始碼 或 [Javadocs](https://eric2788.github.io/HNMC-Core-API)
