@@ -12,7 +12,7 @@
 
 ### Java文件
 
-![javadocs](https://i.gyazo.com/0b74da6bb38f5f06aa13801d6e9e03b3.png)
+![javadocs](https://i.gyazo.com/7f376ba6a3b4854b496194860d6904e1.png)
 
 ### 演示如下
 
@@ -189,7 +189,7 @@ AdvCommandNodeBuilder 與 CommandNodeBuilder 不同的是，它在創建的時�
 
 ### Java文件
 
-![javadocs2](https://i.gyazo.com/f576d8143ea6f3c135c8c83e986bd2f5.png)
+![javadocs2](https://i.gyazo.com/815202edf93beea7b8f327dae29785c1.png)
 
 ### 演示如下
 
@@ -241,7 +241,7 @@ CommandNode invCommand = new AdvCommandNodeBuilder<Player>("inv")
 
 ### Java 文件
 
-![javadocs3](https://i.gyazo.com/a716cddb19af20f0faeded66f37879c8.png)
+![javadocs3](https://i.gyazo.com/967413b1c448a6b835cd8e9c6b680aab.png)
 
 ### 演示如下
 
