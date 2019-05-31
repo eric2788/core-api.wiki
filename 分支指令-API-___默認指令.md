@@ -217,7 +217,7 @@ public class TestFuncCoreCommand extends DefaultCommand {
 
 #### 含 Placeholder 時
 
-當點擊沒有 placeholder 的指令時，將會在聊天欄自動填入指令內容。
+當點擊有 placeholder 的指令時，將會在聊天欄自動填入指令內容。
 
 ![do-not-have-placeholder](https://gyazo.com/3b60884a41b9829fb93a8912a11c3fff.gif)
 
