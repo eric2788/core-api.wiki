@@ -1,6 +1,6 @@
 ## Java文件
 
-![javadocs](https://i.gyazo.com/3f9c1eb9246435ad8c0e69dcade64701.png)
+![javadocs](https://i.gyazo.com/3975955531f06b6c8565f6cca1b110a1.png)
 
 ## 一般演示
 
