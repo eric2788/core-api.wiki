@@ -221,3 +221,8 @@ public class TestFuncCoreCommand extends DefaultCommand {
 
 ![do-not-have-placeholder](https://gyazo.com/3b60884a41b9829fb93a8912a11c3fff.gif)
 
+***
+
+### 建造器
+
+- [DefaultCommandBuilder](https://github.com/eric2788/HNMC-Core-API/wiki/%E5%88%86%E6%94%AF%E6%8C%87%E4%BB%A4-API-___%E5%BB%BA%E9%80%A0%E5%99%A8#defaultcommandbuilder)
