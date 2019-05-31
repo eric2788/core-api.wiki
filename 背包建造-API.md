@@ -38,3 +38,4 @@ Inventory inventory = new InventoryBuilder(5,"&e測試背包") //5行界面
 
 如圖所得。
 
+![demo2](https://i.gyazo.com/b78a44ef11b24e50fe86eaa25e48cc0a.png)
