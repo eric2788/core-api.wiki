@@ -65,3 +65,13 @@ commands: #指令列表
 ### 演示結果
 
 ![show](https://gyazo.com/ca26c6921fa8b770ba218fefef321509.gif)
+
+
+***
+
+### 建造器
+
+- [CommandNodeBuilder](https://github.com/eric2788/HNMC-Core-API/wiki/%E5%88%86%E6%94%AF%E6%8C%87%E4%BB%A4-API-___%E5%BB%BA%E9%80%A0%E5%99%A8#commandnodebuilder)
+
+- [AdvCommandNodeBuilder](https://github.com/eric2788/HNMC-Core-API/wiki/%E5%88%86%E6%94%AF%E6%8C%87%E4%BB%A4-API-___%E5%BB%BA%E9%80%A0%E5%99%A8#advcommandnodebuilder)
+
