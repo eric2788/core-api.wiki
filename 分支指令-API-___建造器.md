@@ -49,7 +49,7 @@ public class SkullCommand extends CommandNode {
 
 透過 builder 創建
 
-``java
+```java
 CommandNode skullCommand = new CommandNodeBuilder("skull")
                 .description("get the skull item")
                 .execute((commandSender, list) -> {
