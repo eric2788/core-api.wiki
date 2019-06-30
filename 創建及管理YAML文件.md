@@ -41,7 +41,8 @@ public abstract class ConfigSetter {
 ```java
 public class TestConfig extends ConfigSetter {
 
-    private boolean settings;
+    @Extract
+    private boolean settings; //使用 @Extract 標記，內有參數 name 代表變數名稱，若沒有則直接使用定義名稱
 
     public TestConfig(Plugin plugin) {
         super(plugin, "config.yml", "messages.yml"); //由API幫你自動生成 yml 並放入快取
@@ -51,11 +52,6 @@ public class TestConfig extends ConfigSetter {
     public void loadConfig(Map<String, FileConfiguration> map) { //這邊進行 Config 加載
         FileConfiguration config = map.get("config.yml"); //從快取為你拿出 yml
         settings = config.getBoolean("settings"); //數據獲取示範;
-    }
-
-    @Override //可選使用
-    public Map<String, Object> variablesMap() {
-        return Map.of("settings",settings);
     }
 }
 ```
