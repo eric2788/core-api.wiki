@@ -96,9 +96,11 @@ public class TestFunction extends JavaPlugin {
 
 ```java
 public class TestConfig extends ConfigSetter {
-
+    @Extract
     private boolean settings;
+    @Extract
     private List<String> list;
+    @Extract
     private Map<String,Object> map;
 
     public TestConfig(Plugin plugin) {
@@ -112,15 +114,6 @@ public class TestConfig extends ConfigSetter {
         list = config.getStringList("list");
         this.map = config.getConfigurationSection("map").getValues(false);
 
-    }
-
-    @Override //可選使用
-    public Map<String, Object> variablesMap() {
-        return Map.of(
-                "settings",settings,
-                "list",list,
-                "map",map
-        );
     }
 }
 ```
