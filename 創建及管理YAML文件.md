@@ -22,10 +22,6 @@ public abstract class ConfigSetter {
 
     public abstract void loadConfig(Map<String, FileConfiguration> var1);
 
-    public Map<String, Object> variablesMap() {
-        return Map.of();
-    }
-
     public Plugin getPlugin() {
         return this.plugin;
     }
