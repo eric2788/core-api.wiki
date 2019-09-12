@@ -286,6 +286,8 @@ public class TestFunction extends JavaPlugin{
 
 ![boxresult](https://media.discordapp.net/attachments/195774113141227520/621719623158726789/unknown.png)
 
+**你甚至可以在自定義 Class 上使用 枚舉(Enum) 類。**
+
 ## 注入含有自定義物件的 Map 類
 
 ### 例子如下
