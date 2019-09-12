@@ -141,7 +141,7 @@ public class TestFunction extends JavaPlugin{
 
 ![resultcollector](https://media.discordapp.net/attachments/195774113141227520/621712446809309194/unknown.png)
 
-***當然映射物件類型為 Set / List 時，將自動注入該map的keyset。***
+**當映射物件類型為 Set / List 時，將自動注入該map的keyset。**
 
 ## 注入枚舉(Enum)
 
