@@ -371,13 +371,14 @@ public class ConfigYaml extends Configuration {
     }
 }
 ```
+
 ```java
 ConsoleCommandSender sender = Bukkit.getConsoleSender();
         configYaml.getColors().forEach(chatColor -> sender.sendMessage(chatColor+" hello world"));
 
 ```
 
-![enumlistresult](https://media.discordapp.net/attachments/195774113141227520/621731884363153449/unknown.png）
+![resultforenumlist](https://media.discordapp.net/attachments/195774113141227520/621731884363153449/unknown.png)
 
 ## 不支援的類型
 
