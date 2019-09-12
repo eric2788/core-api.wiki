@@ -377,7 +377,7 @@ ConsoleCommandSender sender = Bukkit.getConsoleSender();
 
 ```
 
-![resultenumlist](https://media.discordapp.net/attachments/195774113141227520/621731884363153449/unknown.png）
+![enumlistresult](https://media.discordapp.net/attachments/195774113141227520/621731884363153449/unknown.png）
 
 ## 不支援的類型
 
