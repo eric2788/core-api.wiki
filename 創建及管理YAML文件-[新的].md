@@ -345,7 +345,7 @@ public class TestFunction extends JavaPlugin{
 ![boxesresult](https://media.discordapp.net/attachments/195774113141227520/621721493109211176/unknown.png)
 
 
-***枚舉 / List / Map 也可以被注入到 Map 類。***
+**枚舉 / List / Map 也可以被注入到 Map 類。**
 
 ## 其他例子
 
