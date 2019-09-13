@@ -159,6 +159,7 @@ sender.sendMessage(configYaml.getEnabled());
 
 ![unprefix](https://media.discordapp.net/attachments/195774113141227520/622060719709618176/unknown.png)
 
-**以上均適用於自定義物件上**
+**以上均適用於自定義物件上。**
+
 **任何變數一旦被@UnPrefixed後，其子組件將不能再添加前綴。**
 
