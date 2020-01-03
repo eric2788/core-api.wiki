@@ -402,5 +402,5 @@ Set<Box> list;
 
 ```java
 List<List<ChatColor>> list;
-List<Set<Box> list;
+List<Set<Box>> list;
 ```
