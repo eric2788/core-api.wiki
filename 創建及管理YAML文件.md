@@ -3,8 +3,26 @@
 ### 創建多個 Yaml 文件
 首先，在 src底下 或 新建的resouces 資料夾中 新增多個 YAML 文件。
 
-![one](https://media.discordapp.net/attachments/195774113141227520/621707560671510538/unknown.png?width=768&height=387)
-![two](https://media.discordapp.net/attachments/195774113141227520/621707601721294879/unknown.png?width=768&height=376)
+
+config.yml
+```yaml
+name: "這是在 config.yml 裡面的一個 name 值"
+isBoolean: true
+number: 999
+```
+
+collector.yml
+```yaml
+list:
+  - "line one"
+  - "line two"
+  - "line three"
+
+map:
+  one: 1
+  two: 2
+  three: 3
+```
 
 ### 新增映射到該 Yaml 物件
 
@@ -12,13 +30,10 @@
 @Resource(locate = "config.yml") // 必須添加 @Resource 以用於定位 jar 內文件位置
 public class ConfigYaml extends Configuration { //所有 yaml 映射物件必須繼承 Configuration
 
-    @Prop // 所有值必須加上 @Prop 來代表這是一個 yaml 路徑
     private String name;
 
-    @Prop(path = "boolean") //如果在 @Prop 輸入參數，則使用該參數為路徑。否則使用 field 名稱為路徑。
     private boolean isBoolean;
 
-    @Prop
     private int number;
 
     /*
@@ -43,10 +58,8 @@ public class ConfigYaml extends Configuration { //所有 yaml 映射物件必須
 @Resource(locate = "collector.yml")
 public class CollectorYaml extends Configuration {
     
-    @Prop
     private List<String> list;
     
-    @Prop 
     private Map<String, Integer> map; //回傳路徑下的 key:value
 
     public List<String> getList() {
@@ -70,7 +83,7 @@ public class TestFunction extends JavaPlugin{
     public void onEnable() {
         YamlManager yamlManager = HyperNiteMC.getAPI().getFactory().getConfigFactory(this) //獲取 文件工廠 (參數 this 為 Plugin)
                 .register("config.yml", ConfigYaml.class) //註冊文件
-                .register("collector.yml", CollectorYaml.class) //註冊文件
+                .register(CollectorYaml.class) //註冊文件, 若資源路徑和複製路徑可省略
                 .dump(); //回傳 Yaml 管理器
     }
     
@@ -155,10 +168,8 @@ public class TestFunction extends JavaPlugin{
 @Resource(locate = "config.yml")
 public class ConfigYaml extends Configuration {
 
-    @Prop
     private String name;
    
-    @Prop
     private ChatColor color; //枚舉數值
 
     public String getName() {
@@ -203,8 +214,6 @@ public class TestFunction extends JavaPlugin{
 
 ## 注入自定義物件
 
-若果需要注入自定義物件，你必須為該物件添加 @Component 以標示為部件。
-
 ### 例子如下
 
 ![configbox](https://media.discordapp.net/attachments/195774113141227520/621719283403325500/unknown.png)
@@ -213,19 +222,14 @@ public class TestFunction extends JavaPlugin{
 現在，新增你的自定義物件，并標註為部件。
 
 ```java
-@Component //標示為部件
 public class Box {
 
-    @Prop //依然需要透過 @Prop 進行注射
     private String name;
 
-    @Prop
     private int size;
 
-    @Prop
     private String category;
 
-    @Prop
     private boolean outline;
 
     @Override
@@ -247,7 +251,6 @@ public class Box {
 @Resource(locate = "config.yml")
 public class ConfigYaml extends Configuration {
 
-    @Prop
     private Box box; //使用自定義物件注入
 
     public Box getBox() {
@@ -304,11 +307,10 @@ public class TestFunction extends JavaPlugin{
 @Resource(locate = "config.yml")
 public class ConfigYaml extends Configuration {
 
-    @Prop(path = "boxs")
-    private Map<String, Box> boxes;
+    private Map<String, Box> boxs;
 
     public Map<String, Box> getBoxes() {
-        return boxes;
+        return boxs;
     }
 }
 ```
@@ -365,7 +367,6 @@ colors:
 @Resource(locate = "config.yml")
 public class ConfigYaml extends Configuration {
 
-    @Prop
     private List<ChatColor> colors;
 
     public List<ChatColor> getColors() {
@@ -389,18 +390,4 @@ ConsoleCommandSender sender = Bukkit.getConsoleSender();
 ```java
 Map<Box, String> map;
 Map<Box, Box> map;
-```
-
-#### 帶有 自定義 Class 的 Collection 類
-
-```java
-List<Box> list;
-Set<Box> list;
-```
-
-#### 帶有 自定義 Class/ 枚舉 Enum 的 Map / Collection 類 的 Collection 類
-
-```java
-List<List<ChatColor>> list;
-List<Set<Box>> list;
 ```
