@@ -387,7 +387,7 @@ ConsoleCommandSender sender = Bukkit.getConsoleSender();
 
 要存取 ConfigurationSerialzable 物件，首先你必須繼承它。
 
-Here's the yaml
+Yaml 如下:
 
 ```yaml
 # org.bukkit.Location 是繼承了 ConfigurationSerialzable 的，所以這是他序列化後的路徑和數值。
@@ -425,7 +425,7 @@ public class Config extends Configuration {
 }
 ```
 
-on Enable():
+在 onEnable():
 
 ```java
 @Override
@@ -443,7 +443,7 @@ on Enable():
     }
 ```
 
-輸出結果？
+輸出結果
 ![result](https://media.discordapp.net/attachments/415882741092057088/663358475526471692/unknown.png?width=764&height=88)
 
 ### ConfigurationSerializable 物件連帶集合
@@ -500,7 +500,7 @@ public class Config extends Configuration {
 ![result2](https://media.discordapp.net/attachments/415882741092057088/663359711340527636/unknown.png)
 
 
-
+## 新API基本複製最近新寫的 [ConfigDTO](https://github.com/eric2788/ConfigDTO/wiki)， 可到這邊查看更多。
 
 
 
