@@ -500,7 +500,7 @@ public class Config extends Configuration {
 ![result2](https://media.discordapp.net/attachments/415882741092057088/663359711340527636/unknown.png)
 
 
-## 新API基本複製最近新寫的 [ConfigDTO](https://github.com/eric2788/ConfigDTO/wiki)， 可到這邊查看更多。
+
 
 
 
@@ -512,3 +512,5 @@ public class Config extends Configuration {
 Map<Box, String> map;
 Map<Box, Box> map;
 ```
+
+_ 參考來源: [ConfigDTO](https://github.com/eric2788/ConfigDTO/wiki)_
