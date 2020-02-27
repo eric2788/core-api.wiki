@@ -53,7 +53,7 @@ public class Rectangle implements ConfigurationSerializable {
 }
 ```
 
-config class:
+Config 物件
 
 ```java
 @Resource(locate = "config.yml")
@@ -63,7 +63,7 @@ public class Config extends Configuration {
 }
 ```
 
-Here's our Main Class
+測試
 
 ```java
 public class TestFunction extends JavaPlugin {
@@ -113,4 +113,4 @@ public class TestFunction extends JavaPlugin {
 
 ## 存取物件結果
 
-![result2](https://media.discordapp.net/attachments/415882741092057088/663386570111320066/unknown.png)
+![result2](https://cdn.discordapp.com/attachments/415882741092057088/682584445525819504/unknown.png)
