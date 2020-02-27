@@ -383,6 +383,127 @@ ConsoleCommandSender sender = Bukkit.getConsoleSender();
 
 ![resultforenumlist](https://media.discordapp.net/attachments/195774113141227520/621731884363153449/unknown.png)
 
+## 繼承 ConfigurationSerializable 的 bukkit 物件
+
+要存取 ConfigurationSerialzable 物件，首先你必須繼承它。
+
+Here's the yaml
+
+```yaml
+# org.bukkit.Location 是繼承了 ConfigurationSerialzable 的，所以這是他序列化後的路徑和數值。
+location:
+  ==: org.bukkit.Location
+  world: world
+  x: 20.0
+  y: 55.0
+  z: 99.0
+  pitch: 33.0
+  yaw: 11.0
+# org.bukkit.inventory.ItemStack 也是一樣
+stack:
+  ==: org.bukkit.inventory.ItemStack
+  v: 1976
+  type: STONE
+  amount: 10
+  meta:
+    ==: ItemMeta
+    meta-type: UNSPECIFIC
+    display-name: test
+    lore:
+    - one
+    - two
+    - three
+```
+
+只是像之前一樣寫上去。
+
+```java
+@Resource(locate = "config.yml")
+public class Config extends Configuration {
+    public ItemStack stack;
+    public Location location;
+}
+```
+
+on Enable():
+
+```java
+@Override
+    public void onEnable() {
+        ConfigFactory factory = HyperNiteMC.getAPI().getFactory().getConfigFactory(this); 
+        YamlManager manager = factory.register(Config.class).dump(); 
+        Config cf = manager.getConfig(Config.class); 
+        Location loc = cf.location;
+        getLogger().warning(loc.toString());
+        ItemStack stack = cf.stack;
+        getLogger().warning(stack.toString());
+        ItemMeta meta = stack.getItemMeta();
+        getLogger().warning("display name: "+meta.getDisplayName());
+        getLogger().warning("lore: "+meta.getLore());
+    }
+```
+
+輸出結果？
+![result](https://media.discordapp.net/attachments/415882741092057088/663358475526471692/unknown.png?width=764&height=88)
+
+### ConfigurationSerializable 物件連帶集合
+
+```yaml
+stacks:
+    one:
+      ==: org.bukkit.inventory.ItemStack
+      v: 1976
+      type: STONE
+      amount: 10
+      meta:
+        ==: ItemMeta
+        meta-type: UNSPECIFIC
+        display-name: test
+        lore:
+        - one
+        - two
+        - three
+    two:
+      ==: org.bukkit.inventory.ItemStack
+      v: 1976
+      type: APPLE
+      amount: 10
+      meta:
+        ==: ItemMeta
+        meta-type: UNSPECIFIC
+        display-name: "test two"
+        lore:
+        - hello
+        - world
+        - three
+```
+
+```java
+@Resource(locate = "config.yml")
+public class Config extends Configuration {
+    public Map<String, ItemStack> stacks;
+}
+```
+
+```java
+@Override
+    public void onEnable() {
+        ConfigFactory factory = HyperNiteMC.getAPI().getFactory().getConfigFactory(this); 
+        YamlManager manager = factory.register(Config.class).dump(); 
+        cf = manager.getConfig(Config.class); // get the instance of config class
+        cf.stacks.forEach((s, item) -> getLogger().warning(s+": "+item.toString()));
+    }
+```
+
+結果
+
+![result2](https://media.discordapp.net/attachments/415882741092057088/663359711340527636/unknown.png)
+
+
+
+
+
+
 ## 不支援的類型
 
 #### 帶有非String key 的 Map 類
