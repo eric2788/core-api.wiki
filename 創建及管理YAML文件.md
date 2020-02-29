@@ -83,7 +83,7 @@ public class TestFunction extends JavaPlugin{
     public void onEnable() {
         YamlManager yamlManager = HyperNiteMC.getAPI().getFactory().getConfigFactory(this) //獲取 文件工廠 (參數 this 為 Plugin)
                 .register("config.yml", ConfigYaml.class) //註冊文件
-                .register(CollectorYaml.class) //註冊文件, 若資源路徑和複製路徑可省略
+                .register(CollectorYaml.class) //註冊文件, 若資源路徑同複製路徑可省略
                 .dump(); //回傳 Yaml 管理器
     }
     
