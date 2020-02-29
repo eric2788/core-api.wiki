@@ -72,7 +72,7 @@ public class TestFunction extends JavaPlugin {
     private Config cf;
     @Override
     public void onEnable() {
-        ConfigurationSerialization.registerClass(Rectangle.class);
+        ConfigurationSerialization.registerClass(Rectangle.class); //別忘了註冊!!
         ConfigFactory factory = HyperNiteMC.getApi().getFactory().getConfigFactory(this);
         manager = factory.register(Config.class).dump();
         cf = manager.getConfig(Config.class);
@@ -90,12 +90,11 @@ public class TestFunction extends JavaPlugin {
             case "change":
                 cf.name = "rectangle";
                 cf.rectangle = new Rectangle(44, 44); // save
-                cf.save();
+                cf.save(); //保存方法
                 sender.sendMessage("Something edited!!");
                 return true;
             case "reload":
-                manager.reload(Config.class);
-                cf = manager.getConfig(Config.class);
+                manager.reload(Config.class); // reload 方法
                 sender.sendMessage("reloaded");
                 sender.sendMessage("latest config.class is " + cf.toString());
                 return true;
