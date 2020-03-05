@@ -513,4 +513,13 @@ Map<Box, String> map;
 Map<Box, Box> map;
 ```
 
-_ 參考來源: [ConfigDTO](https://github.com/eric2788/ConfigDTO/wiki)_
+## 防止一些數值被當成映射物件注射
+
+只需要為該數值添加 @JsonIgnore
+
+```java
+@JsonIgnore
+private String ownValue = "own value"
+```
+
+_參考來源: [ConfigDTO](https://github.com/eric2788/ConfigDTO/wiki)_
