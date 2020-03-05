@@ -41,7 +41,6 @@ public class TestFunction extends JavaPlugin {
                 return true;
             case "reload":
                 manager.reload(Config.class);
-                cf = manager.getConfig(Config.class);
                 sender.sendMessage("reloaded");
                 sender.sendMessage("latest config.class is " + cf.toString());
                 return true;
