@@ -40,7 +40,7 @@ public class TestFunction extends JavaPlugin {
                 sender.sendMessage("Something edited!!");
                 return true;
             case "reload":
-                manager.reload(Config.class);
+                cf.reload()
                 sender.sendMessage("reloaded");
                 sender.sendMessage("latest config.class is " + cf.toString());
                 return true;
