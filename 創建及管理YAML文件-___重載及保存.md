@@ -59,5 +59,5 @@ public class TestFunction extends JavaPlugin {
 ## 重載
 
 ```java
-manager.reload(Config.class); // 重載文件
+cf.reload(); // 重載文件
 ```
