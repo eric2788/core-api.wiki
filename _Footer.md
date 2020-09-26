@@ -1,1 +1,1 @@
-### 有關詳情請自行參閱 原始碼 或 [Javadocs](https://eric2788.github.io/HNMC-Core-API)
+### 有關詳情請自行參閱 [原始碼](https://gitlab.chu77.xyz/hypernitemc/plugin-core/hypernitemc-core) 或 [Javadocs](https://eric2788.github.io/HNMC-Core-API)
